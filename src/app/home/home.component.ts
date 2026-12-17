@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 
 export interface ServiceCategory {
   id: string;
+  formValue: string;
   title: string;
   icon: string;
   image: string;
@@ -21,6 +22,17 @@ export interface Testimonial {
   role: string;
   text: string;
   rating: number;
+}
+
+export interface TeamContact {
+  name: string;
+  phone: string;
+}
+
+export interface WhyFeature {
+  icon: string;
+  title: string;
+  desc: string;
 }
 
 @Component({
@@ -68,18 +80,27 @@ export class HomeComponent implements OnInit {
   readonly phone4 = '8856941251';
   readonly email = 'saiauto1100@gmail.com';
   readonly whatsappUrl = `https://wa.me/91${this.phone1}?text=${encodeURIComponent('नमस्कार, मला RTO सेवेबाबत माहिती हवी आहे.')}`;
+  readonly mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Mahalaxmi+Chambers+Vakhar+Bhag+Sangli+416416';
   readonly currentYear = new Date().getFullYear();
+
+  teamContacts: TeamContact[] = [
+    { name: 'दिलीप पवार', phone: '9422041251' },
+    { name: 'रवी', phone: '9172141251' },
+    { name: 'संदेश', phone: '9960141251' },
+    { name: 'स्वप्निल', phone: '8856941251' }
+  ];
 
   stats: Stat[] = [
     { value: '15+', label: 'वर्षांचा अनुभव', icon: '📅' },
     { value: '5000+', label: 'समाधानी ग्राहक', icon: '😊' },
     { value: '50+', label: 'RTO सेवा', icon: '📋' },
-    { value: '24/7', label: 'सपोर्ट', icon: '📞' }
+    { value: '24/7', label: 'फोन व WhatsApp सपोर्ट', icon: '📞' }
   ];
 
   serviceCategories: ServiceCategory[] = [
     {
       id: 'dl',
+      formValue: 'Driving Licence',
       title: 'ड्रायव्हिंग लायसन्स सेवा',
       icon: '🪪',
       image: 'assets/services/dl.jpg',
@@ -98,6 +119,7 @@ export class HomeComponent implements OnInit {
     },
     {
       id: 'rc',
+      formValue: 'Vehicle Registration',
       title: 'वाहन नोंदणी सेवा (RC)',
       icon: '🚗',
       image: 'assets/services/rc.jpg',
@@ -121,6 +143,7 @@ export class HomeComponent implements OnInit {
     },
     {
       id: 'permit',
+      formValue: 'Permit',
       title: 'वाहन परवाना सेवा (Permit)',
       icon: '📄',
       image: 'assets/services/permit.jpg',
@@ -137,6 +160,7 @@ export class HomeComponent implements OnInit {
     },
     {
       id: 'other',
+      formValue: 'Other',
       title: 'इतर RTO सेवा',
       icon: '⚙️',
       image: 'assets/services/other.jpg',
@@ -157,6 +181,7 @@ export class HomeComponent implements OnInit {
     },
     {
       id: 'insurance',
+      formValue: 'Insurance',
       title: 'विमा व संबंधित सेवा',
       icon: '🛡️',
       image: 'assets/services/insurance.jpg',
@@ -171,6 +196,7 @@ export class HomeComponent implements OnInit {
     },
     {
       id: 'commercial',
+      formValue: 'Other',
       title: 'व्यावसायिक वाहन सेवा',
       icon: '🚛',
       image: 'assets/services/commercial.jpg',
@@ -186,6 +212,15 @@ export class HomeComponent implements OnInit {
         'Commercial Vehicle Tax'
       ]
     }
+  ];
+
+  whyFeatures: WhyFeature[] = [
+    { icon: '⚡', title: 'जलद सेवा', desc: 'सर्व कामे कमीत कमी वेळेत पूर्ण करून दिली जातात.' },
+    { icon: '🔒', title: 'विश्वासार्ह', desc: 'सर्व कागदपत्रे व प्रक्रिया पारदर्शकपणे हाताळली जाते.' },
+    { icon: '💰', title: 'परवडणारे दर', desc: 'योग्य किंमतीत सर्वोत्तम सेवा देण्याचा आमचा प्रयत्न.' },
+    { icon: '🛡️', title: 'इन्शुरन्स सूट', desc: 'सर्व वाहनांचे इन्शुरन्स योग्य डिस्काउंटसह मिळते.' },
+    { icon: '💨', title: 'PUC सेंटर', desc: 'सर्व प्रकारच्या वाहनांचे PUC सर्टिफिकेट उपलब्ध.' },
+    { icon: '📞', title: '24/7 सपोर्ट', desc: 'कधीही फोनद्वारे मार्गदर्शन व सहाय्य उपलब्ध.' }
   ];
 
   testimonials: Testimonial[] = [
@@ -211,6 +246,16 @@ export class HomeComponent implements OnInit {
 
   formData = { name: '', phone: '', service: '', message: '' };
   formSubmitted = false;
+
+  getServiceWhatsAppUrl(serviceTitle: string): string {
+    const text = `नमस्कार, मला "${serviceTitle}" बाबत माहिती हवी आहे.`;
+    return `https://wa.me/91${this.phone1}?text=${encodeURIComponent(text)}`;
+  }
+
+  inquireService(cat: ServiceCategory): void {
+    this.formData.service = cat.formValue;
+    this.scrollTo('contact');
+  }
 
   onSubmit(): void {
     if (!this.formData.name || !this.formData.phone) return;
