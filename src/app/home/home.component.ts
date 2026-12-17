@@ -6,6 +6,7 @@ export interface ServiceCategory {
   id: string;
   title: string;
   icon: string;
+  image: string;
   items: string[];
 }
 
@@ -81,6 +82,7 @@ export class HomeComponent implements OnInit {
       id: 'dl',
       title: 'ड्रायव्हिंग लायसन्स सेवा',
       icon: '🪪',
+      image: 'assets/services/dl.jpg',
       items: [
         'Learner Licence (LLR) नवीन काढणे',
         'Permanent Driving Licence',
@@ -98,6 +100,7 @@ export class HomeComponent implements OnInit {
       id: 'rc',
       title: 'वाहन नोंदणी सेवा (RC)',
       icon: '🚗',
+      image: 'assets/services/rc.jpg',
       items: [
         'New Vehicle Registration',
         'Temporary Registration',
@@ -120,6 +123,7 @@ export class HomeComponent implements OnInit {
       id: 'permit',
       title: 'वाहन परवाना सेवा (Permit)',
       icon: '📄',
+      image: 'assets/services/permit.jpg',
       items: [
         'New Permit',
         'National Permit',
@@ -135,6 +139,7 @@ export class HomeComponent implements OnInit {
       id: 'other',
       title: 'इतर RTO सेवा',
       icon: '⚙️',
+      image: 'assets/services/other.jpg',
       items: [
         'Fancy Number Booking',
         'High Security Registration Plate (HSRP)',
@@ -154,6 +159,7 @@ export class HomeComponent implements OnInit {
       id: 'insurance',
       title: 'विमा व संबंधित सेवा',
       icon: '🛡️',
+      image: 'assets/services/insurance.jpg',
       items: [
         'New Vehicle Insurance',
         'Insurance Renewal',
@@ -167,6 +173,7 @@ export class HomeComponent implements OnInit {
       id: 'commercial',
       title: 'व्यावसायिक वाहन सेवा',
       icon: '🚛',
+      image: 'assets/services/commercial.jpg',
       items: [
         'Taxi Registration',
         'Auto Rickshaw Registration',

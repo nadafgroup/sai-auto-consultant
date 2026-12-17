@@ -107,15 +107,20 @@
 
     <div class="services-grid">
       <div class="service-card" *ngFor="let cat of serviceCategories">
-        <div class="service-head">
-          <span class="service-icon">{{ cat.icon }}</span>
-          <h3>{{ cat.title }}</h3>
+        <div class="service-media">
+          <img [src]="cat.image" [alt]="cat.title" loading="lazy" decoding="async">
         </div>
-        <ul class="service-items">
-          <li *ngFor="let item of cat.items">
-            <span class="tick">✔</span> {{ item }}
-          </li>
-        </ul>
+        <div class="service-body">
+          <div class="service-head">
+            <span class="service-icon">{{ cat.icon }}</span>
+            <h3>{{ cat.title }}</h3>
+          </div>
+          <ul class="service-items">
+            <li *ngFor="let item of cat.items">
+              <span class="tick">✔</span> {{ item }}
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
